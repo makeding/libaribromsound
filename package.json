@@ -1,0 +1,34 @@
+{
+  "name": "libaribromsound",
+  "version": "0.1.0",
+  "description": "Shared ARIB receiver built-in sounds for browser runtimes",
+  "keywords": ["arib", "bml", "isdb", "romsound", "audio"],
+  "author": { "name": "huggy", "url": "https://huggy.moe" },
+  "license": "MIT",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.mjs",
+    "dist/index.d.ts",
+    "dist/data.d.ts",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=browser --format=cjs --loader:.mp3=dataurl --outfile=dist/index.js && esbuild src/index.ts --bundle --platform=browser --format=esm --loader:.mp3=dataurl --outfile=dist/index.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.2"
+  }
+}
